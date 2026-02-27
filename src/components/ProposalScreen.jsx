@@ -33,23 +33,33 @@ const ProposalScreen = ({ onYes }) => {
         >
             <div ref={containerRef} className="z-10 flex flex-col items-center max-w-4xl w-full">
 
-                {/* Photo Frame Section */}
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
-                    animate={{ opacity: 1, scale: 1, rotate: -2 }}
-                    transition={{ duration: 1, type: "spring" }}
-                    className="photo-frame mb-12"
-                >
-                    <img
-                        src="/images/proposal.png"
-                        alt="Us"
-                        className="w-48 h-64 md:w-64 md:h-80 object-cover rounded-sm border-b-8 border-white"
+                {/* Photo Frame Section with Glow */}
+                <div className="relative mb-12 group">
+                    <motion.div
+                        className="absolute inset-0 bg-rose-300/30 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+                        animate={{
+                            scale: [1, 1.2, 1],
+                            opacity: [0.3, 0.6, 0.3]
+                        }}
+                        transition={{ duration: 4, repeat: Infinity }}
                     />
-                    <div className="absolute top-2 right-2 flex gap-1">
-                        <div className="w-2 h-2 rounded-full bg-rose-400 opacity-50"></div>
-                        <div className="w-2 h-2 rounded-full bg-rose-300 opacity-50"></div>
-                    </div>
-                </motion.div>
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
+                        animate={{ opacity: 1, scale: 1, rotate: -2 }}
+                        transition={{ duration: 1, type: "spring" }}
+                        className="photo-frame relative z-10"
+                    >
+                        <img
+                            src="/images/proposal.png"
+                            alt="Us"
+                            className="w-48 h-64 md:w-64 md:h-80 object-cover rounded-sm border-b-8 border-white"
+                        />
+                        <div className="absolute top-2 right-2 flex gap-1">
+                            <div className="w-2 h-2 rounded-full bg-rose-400 opacity-50"></div>
+                            <div className="w-2 h-2 rounded-full bg-rose-300 opacity-50"></div>
+                        </div>
+                    </motion.div>
+                </div>
 
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
