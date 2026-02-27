@@ -77,7 +77,7 @@ const CelebrationScreen = () => {
                 </motion.div>
 
                 <h1 className="text-6xl md:text-9xl font-romantic text-purple-950 mb-8 drop-shadow-lg scale-110">
-                    She Said YES!
+                    {import.meta.env.VITE_CELEBRATION_TITLE || "She Said YES!"}
                 </h1>
 
                 <motion.p
@@ -86,7 +86,7 @@ const CelebrationScreen = () => {
                     transition={{ delay: 0.8, duration: 1 }}
                     className="text-2xl md:text-4xl text-rose-600 font-romantic mb-12"
                 >
-                    "To a lifetime of love and laughter..."
+                    "{import.meta.env.VITE_CELEBRATION_MESSAGE || "To a lifetime of love and laughter..."}"
                 </motion.p>
 
                 <motion.div

@@ -58,11 +58,11 @@ const ProposalScreen = ({ onYes }) => {
                     className="glass-card p-8 md:p-12 rounded-3xl text-center"
                 >
                     <h1 className="text-4xl md:text-7xl font-romantic text-purple-950 mb-6 drop-shadow-sm">
-                        Will You Marry Me? 💍
+                        {import.meta.env.VITE_PROPOSAL_TITLE || "Will You Marry Me? 💍"}
                     </h1>
 
                     <p className="text-lg md:text-2xl text-purple-900/80 mb-10 font-medium italic">
-                        "Every step I take, I want it to be by your side..."
+                        "{import.meta.env.VITE_PROPOSAL_MESSAGE || "Every step I take, I want it to be by your side..."}"
                     </p>
 
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12 min-h-[150px]">
